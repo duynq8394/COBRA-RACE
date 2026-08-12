@@ -1,0 +1,653 @@
+:root {
+  --paper: #f3e5ad;
+  --paper2: #fff6d5;
+  --ink: #58382e;
+  --red: #95483b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #e7d797;
+  color: #30231d;
+  font-family: "Trebuchet MS", "Comic Sans MS", Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+  touch-action: manipulation;
+}
+
+.game-btn {
+  cursor: pointer;
+  padding: 9px 12px;
+  font-weight: 900;
+  border: 2px solid #633a30;
+  border-radius: 10px;
+  background: #fff9df;
+  color: #35271f;
+  box-shadow: 2px 3px 0 #886052;
+}
+
+.game-btn:active:not(:disabled) {
+  transform: translate(1px, 2px);
+  box-shadow: 1px 1px 0 #886052;
+}
+
+.game-btn:disabled {
+  opacity: .38;
+  cursor: default;
+}
+
+.game-btn.selected {
+  background: #95483b;
+  color: #fff;
+}
+
+#startScreen, #gameOver {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #efe0a7;
+  background-image:
+    linear-gradient(rgba(154, 68, 54, .10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154, 68, 54, .10) 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+.paper-panel {
+  width: min(680px, 94vw);
+  padding: 30px;
+  text-align: center;
+  border: 3px solid #94483b;
+  border-radius: 18px;
+  background: rgba(255, 248, 215, .96);
+  box-shadow: 9px 10px 0 rgba(80, 48, 36, .21);
+}
+
+h1 {
+  margin: 0;
+  color: #8b392f;
+  font-size: clamp(34px, 6vw, 56px);
+  letter-spacing: 2px;
+  transform: rotate(-1deg);
+}
+
+.subtitle {
+  margin: 7px 0 22px;
+  color: #775146;
+  font-style: italic;
+}
+
+.setting {
+  margin: 18px;
+}
+
+.setting strong {
+  display: block;
+  margin-bottom: 9px;
+}
+
+.choice-row {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#startButton {
+  font-size: 20px;
+  padding: 13px 30px;
+  background: #4d8651;
+  color: #fff;
+}
+
+/* GAME CONTAINER */
+#app {
+  display: none;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  gap: 7px;
+}
+
+#boardShell {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 2px solid #94483b;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f1e2a8;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+}
+
+#sidebar {
+  width: 305px;
+  min-width: 270px;
+  height: 100%;
+  padding: 8px;
+  overflow: auto;
+  border: 2px solid #94483b;
+  border-radius: 13px;
+  background: #fff3c8;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.logo {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: #89372e;
+  letter-spacing: 1.2px;
+}
+
+#playersBar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.player-badge {
+  padding: 5px 1px;
+  text-align: center;
+  background: #fff9e5;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: bold;
+  opacity: .46;
+  transition: .2s;
+}
+
+.player-badge.active {
+  opacity: 1;
+  border-color: var(--playerColor);
+  box-shadow: 0 0 11px var(--playerColor);
+  transform: translateY(-2px);
+}
+
+#turnCard {
+  position: relative;
+  overflow: hidden;
+  padding: 9px;
+  background: #fff9e6;
+  border: 2px solid #aa715d;
+  border-radius: 10px;
+  transition: .2s;
+}
+
+#turnCard.active {
+  border-color: var(--turnColor);
+  box-shadow: 0 0 15px var(--turnColor);
+}
+
+#turnCard.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--turnColor);
+}
+
+#turnPlayer {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+#turnDot {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  border: 2px solid #151515;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -3px;
+}
+
+#diceResult {
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+#rollButton {
+  width: 100%;
+  font-size: 19px;
+  background: #397bb5;
+  color: #fff;
+}
+
+#cancelBombButton {
+  display: none;
+  background: #dfb44e;
+}
+
+.info-box {
+  padding: 7px;
+  border: 1px solid #bc7c67;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .5);
+}
+
+#inventory {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.inventory-button {
+  min-height: 50px;
+  padding: 4px 2px;
+  font-size: 9px;
+  overflow: hidden;
+}
+
+.inventory-button.empty {
+  opacity: .45;
+  background: #e8dec2;
+}
+
+#message {
+  min-height: 34px;
+  color: #73352d;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+#eventLog {
+  height: 56px;
+  overflow: hidden;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed #aa725f;
+  font: 9px monospace;
+  white-space: pre-line;
+}
+
+#debugPanel {
+  display: none;
+  padding: 5px;
+  border-radius: 5px;
+  background: #272727;
+  color: #b8ef9e;
+  font: 8px monospace;
+  white-space: pre-line;
+}
+
+#smallButtons {
+  display: flex;
+  gap: 5px;
+}
+
+#smallButtons button {
+  flex: 1;
+  padding: 6px 2px;
+  font-size: 8px;
+}
+
+/* DICE DESK */
+#diceDesk {
+  position: relative;
+  flex: 1;
+  min-height: 125px;
+  overflow: hidden;
+  border: 2px dashed rgba(143, 65, 51, .4);
+  border-radius: 12px;
+  background:
+    linear-gradient(rgba(160, 73, 58, .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 73, 58, .08) 1px, transparent 1px),
+    rgba(250, 234, 181, .55);
+  background-size: 19px 19px;
+}
+
+#diceDesk::before {
+  content: "LUCKY DICE";
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  color: rgba(105, 54, 43, .48);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+#diceHint {
+  position: absolute;
+  left: 9px;
+  bottom: 10px;
+  width: 135px;
+  color: #745044;
+  font-size: 9px;
+  font-style: italic;
+}
+
+.dice-shadow {
+  position: absolute;
+  width: 75px;
+  height: 16px;
+  right: 35px;
+  bottom: 30px;
+  border-radius: 50%;
+  background: rgba(65, 44, 33, .18);
+  filter: blur(3px);
+}
+
+#deskDie {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  right: 44px;
+  bottom: 41px;
+  border: 3px solid #50332c;
+  border-radius: 12px;
+  background: #fff9e7;
+  box-shadow: 7px 9px 0 rgba(75, 47, 34, .17);
+  transform: rotate(8deg);
+}
+
+#deskDie.rolling {
+  animation: diceShake .12s linear infinite;
+}
+
+@keyframes diceShake {
+  0% {
+    transform: rotate(8deg);
+  }
+  25% {
+    transform: rotate(-9deg) translate(-4px, -8px);
+  }
+  50% {
+    transform: rotate(13deg) translate(4px, -3px);
+  }
+  75% {
+    transform: rotate(-5deg) translate(2px, -10px);
+  }
+  100% {
+    transform: rotate(8deg);
+  }
+}
+
+.pip {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #302c29;
+  transform: translate(-50%, -50%);
+}
+
+.p1 {
+  left: 25%;
+  top: 25%;
+}
+
+.p2 {
+  left: 75%;
+  top: 25%;
+}
+
+.p3 {
+  left: 25%;
+  top: 50%;
+}
+
+.p4 {
+  left: 50%;
+  top: 50%;
+}
+
+.p5 {
+  left: 75%;
+  top: 50%;
+}
+
+.p6 {
+  left: 25%;
+  top: 75%;
+}
+
+.p7 {
+  left: 75%;
+  top: 75%;
+}
+
+/* MODALS */
+#modal, #initiativeOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  padding: 12px;
+  background: rgba(35, 27, 21, .70);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-paper {
+  width: min(610px, 95vw);
+  padding: 20px;
+  text-align: center;
+  background: #fff2c6;
+  border: 3px solid #824033;
+  border-radius: 16px;
+  box-shadow: 8px 9px 0 rgba(0, 0, 0, .27);
+}
+
+#modalTitle, #initiativeTitle {
+  font-size: 26px;
+  font-weight: 900;
+  color: #85392f;
+}
+
+#modalText {
+  margin-top: 7px;
+}
+
+#modalActions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.card-choice {
+  width: 120px;
+  height: 150px;
+  background: #704d91;
+  color: #fff;
+  font-size: 38px;
+}
+
+.discard-choice {
+  width: 135px;
+  min-height: 67px;
+}
+
+/* INITIATIVE */
+#initiativeOverlay {
+  z-index: 65;
+}
+
+#initiativeRows {
+  display: grid;
+  gap: 6px;
+  max-width: 500px;
+  margin: 12px auto;
+}
+
+.initiative-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 60px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  text-align: left;
+  border: 2px solid #bc8872;
+  border-radius: 10px;
+  background: #fff9e6;
+}
+
+.initiative-row.current {
+  border-color: var(--playerColor);
+  box-shadow: 0 0 12px var(--playerColor);
+}
+
+.initiative-row.winner {
+  border-color: #bf8c16;
+  background: #fff0a2;
+}
+
+.initiative-token {
+  width: 27px;
+  height: 27px;
+  line-height: 21px;
+  border: 3px solid #222;
+  border-radius: 50%;
+  background: var(--playerColor);
+  color: white;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.initiative-score {
+  text-align: center;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.tie-note {
+  color: #a13e31;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+#initiativeMessage {
+  min-height: 26px;
+  margin: 10px;
+  font-weight: 900;
+  color: #703c30;
+}
+
+#initiativeRollButton {
+  background: #397bb4;
+  color: #fff;
+  font-size: 18px;
+}
+
+#initiativeStartButton {
+  display: none;
+  background: #4d8651;
+  color: #fff;
+  font-size: 18px;
+}
+
+/* GAME OVER */
+#gameOver {
+  display: none;
+  z-index: 70;
+  background: rgba(37, 28, 21, .75);
+}
+
+#winTitle {
+  font-size: 38px;
+  font-weight: 900;
+  color: #99332c;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+  #app {
+    padding: 2px;
+    gap: 3px;
+  }
+
+  #sidebar {
+    width: 230px;
+    min-width: 210px;
+    padding: 5px;
+    gap: 4px;
+  }
+
+  .logo {
+    font-size: 14px;
+  }
+
+  #turnPlayer {
+    font-size: 12px;
+  }
+
+  #diceResult {
+    font-size: 10px;
+  }
+
+  #rollButton {
+    font-size: 14px;
+    padding: 6px;
+  }
+
+  .info-box {
+    padding: 4px;
+  }
+
+  .inventory-button {
+    min-height: 37px;
+    font-size: 7px;
+  }
+
+  #message {
+    min-height: 24px;
+    font-size: 8px;
+  }
+
+  #eventLog {
+    height: 35px;
+    font-size: 7px;
+  }
+
+  #diceDesk {
+    min-height: 76px;
+  }
+
+  #deskDie {
+    width: 45px;
+    height: 45px;
+    right: 23px;
+    bottom: 20px;
+  }
+
+  .dice-shadow {
+    right: 17px;
+    bottom: 13px;
+    width: 55px;
+  }
+
+  .pip {
+    width: 7px;
+    height: 7px;
+  }
+
+  #diceHint {
+    display: none;
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Cobra Graph Paper Race</title>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+
+<div id="startScreen">
+  <div class="paper-panel">
+    <h1>COBRA RACE</h1>
+    <div class="subtitle">80-cell hand-drawn cobra-shape race</div>
+    <div class="setting">
+      <strong>Number of Players</strong>
+      <div id="playerChoices" class="choice-row">
+        <button class="game-btn selected" data-value="2">2</button>
+        <button class="game-btn" data-value="3">3</button>
+        <button class="game-btn" data-value="4">4</button>
+      </div>
+    </div>
+    <div class="setting">
+      <strong>Mode</strong>
+      <div id="modeChoices" class="choice-row">
+        <button class="game-btn selected" data-value="CLASSIC">CLASSIC</button>
+        <button class="game-btn" data-value="BLIND">BLIND</button>
+      </div>
+    </div>
+    <button id="startButton" class="game-btn">START GAME</button>
+  </div>
+</div>
+
+<div id="app">
+  <div id="boardShell"><div id="game"></div></div>
+  <aside id="sidebar">
+    <div class="logo">COBRA RACE</div>
+    <div id="playersBar"></div>
+    <div id="turnCard">
+      <div id="turnPlayer"><span id="turnDot"></span><span id="turnPlayerName">P1</span></div>
+      <div id="diceResult">Dice: —</div>
+    </div>
+    <button id="rollButton" class="game-btn">ROLL DICE</button>
+    <button id="cancelBombButton" class="game-btn">CANCEL BOMB</button>
+    <div class="info-box"><b>Inventory</b><div id="inventory"></div></div>
+    <div class="info-box"><div id="message">Ready.</div><div id="eventLog"></div></div>
+    <div id="debugPanel"></div>
+    <div id="smallButtons">
+      <button id="regenerateButton" class="game-btn">REGEN MAP</button>
+      <button id="newGameButton" class="game-btn">NEW GAME</button>
+    </div>
+    <div id="diceDesk">
+      <div class="dice-shadow"></div>
+      <div id="deskDie"></div>
+      <div id="diceHint">EXTRA DICE rolls higher result.</div>
+    </div>
+  </aside>
+</div>
+
+<div id="modal">
+  <div class="modal-paper">
+    <div id="modalTitle"></div>
+    <div id="modalText"></div>
+    <div id="modalActions"></div>
+  </div>
+</div>
+
+<div id="initiativeOverlay">
+  <div class="modal-paper">
+    <div id="initiativeTitle">INITIATIVE ROLL</div>
+    <div>Roll highest to start.<br>Ties reroll.</div>
+    <div id="initiativeRows"></div>
+    <div id="initiativeMessage"></div>
+    <button id="initiativeRollButton" class="game-btn">ROLL</button>
+    <button id="initiativeStartButton" class="game-btn">START</button>
+  </div>
+</div>
+
+<div id="gameOver">
+  <div class="paper-panel">
+    <div id="winTitle"></div>
+    <div class="choice-row">
+      <button id="playAgainButton" class="game-btn">PLAY AGAIN</button>
+      <button id="gameOverNewButton" class="game-btn">NEW GAME</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/js/main.js"></script>
+</body>
+</html>
